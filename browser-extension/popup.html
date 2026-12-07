@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body { width: 340px; margin: 0; padding: 14px; font-family: -apple-system, "PingFang SC", sans-serif; background: #f8fafc; color: #0f172a; }
+      h1 { margin: 0 0 10px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+      label { display: block; font-size: 11px; font-weight: 600; color: #475569; margin: 8px 0 4px; }
+      input, select { width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; background: #fff; }
+      button { width: 100%; border: none; border-radius: 9px; padding: 9px; font-size: 12px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+      .btn-dark { background: #0f172a; color: #facc15; }
+      .btn-amber { background: #f59e0b; color: #fff; }
+      .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: #334155; }
+      .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; margin-top: 10px; }
+      .status { margin-top: 8px; font-size: 11px; color: #334155; line-height: 1.5; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>🐟 闲鱼增强工作台桥接助手</h1>
+
+    <div class="card">
+      <label>工作台地址（本地或 Cloudflare Workers 域名）</label>
+      <input id="apiBase" placeholder="http://127.0.0.1:3878" />
+      <label>推送令牌 (X-Push-Token)</label>
+      <input id="pushToken" placeholder="xianyu-studio-push-token" />
+      <button id="saveBtn" class="btn-outline">保存并连接工作台</button>
+    </div>
+
+    <div class="card">
+      <label>同步完整 Cookie 到目标闲鱼账号（含 HttpOnly & x5sec）</label>
+      <select id="accountSelect"><option value="0">自动按 UNB 匹配或写入首号</option></select>
+      <label style="display:flex;align-items:center;gap:6px;margin-top:6px;">
+        <input id="autoStart" type="checkbox" style="width:auto;" checked /> 同步后自动尝试启动挂机
+      </label>
+      <button id="syncCookieBtn" class="btn-amber">一键同步当前 Chrome 闲鱼 Cookie</button>
+    </div>
+
+    <div class="card">
+      <label style="display:flex;align-items:center;gap:6px;">
+        <input id="autoMonitor" type="checkbox" style="width:auto;" /> 开启整点后台自动雷达采集（走国内住宅IP）
+      </label>
+      <button id="runRadarBtn" class="btn-dark">立即采集一轮竞品想要数据</button>
+    </div>
+
+    <div id="status" class="status">提示：同步 Cookie 前请先在当前浏览器打开 goofish.com/im 并完成登录。</div>
+    <script src="popup.js"></script>
+  </body>
+</html>

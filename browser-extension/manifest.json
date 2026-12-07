@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "闲鱼增强工作台 · Cookie同步与云端采集桥接助手",
+  "version": "1.1.0",
+  "description": "一键同步闲鱼完整Cookie（含HttpOnly的cookie2/_m_h5_tk/x5sec）至本地或Cloudflare工作台；在goofish.com详情页悬浮分析想要/浏览转化并一键入库监控。",
+  "permissions": ["cookies", "storage", "alarms", "tabs", "scripting"],
+  "host_permissions": [
+    "*://*.goofish.com/*",
+    "*://*.taobao.com/*",
+    "https://*.workers.dev/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "闲鱼增强工作台桥接助手"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.goofish.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.mcloudsn.cn/*",
+        "https://*.workers.dev/*",
+        "http://127.0.0.1/*",
+        "http://localhost/*"
+      ],
+      "js": ["workbench-bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
