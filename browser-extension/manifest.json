@@ -28,6 +28,8 @@
     },
     {
       "matches": [
+        "*://*.customvoices.net/*",
+        "https://customvoices.net/*",
         "*://*.mcloudsn.cn/*",
         "https://*.workers.dev/*",
         "http://127.0.0.1/*",

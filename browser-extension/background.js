@@ -7,7 +7,7 @@
 
 const ALARM_NAME = 'xianyu_studio_hourly_radar';
 const DEFAULT_CFG = {
-  apiBase: 'https://fish.mcloudsn.cn',
+  apiBase: 'https://fish.customvoices.net',
   pushToken: '',
   autoMonitor: false,
   intervalMinutes: 60,

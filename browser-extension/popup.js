@@ -27,7 +27,7 @@ async function loadAccounts() {
 }
 
 chrome.storage.sync.get(
-  { apiBase: 'https://fish.mcloudsn.cn', pushToken: '', autoMonitor: false, lastSummary: '' },
+  { apiBase: 'https://fish.customvoices.net', pushToken: '', autoMonitor: false, lastSummary: '' },
   (cfg) => {
     apiBaseEl.value = cfg.apiBase;
     pushTokenEl.value = cfg.pushToken;
